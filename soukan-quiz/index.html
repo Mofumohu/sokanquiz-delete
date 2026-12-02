@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>総監キーワード4択学習</title>
+  <meta name="description" content="技術士第二次試験(総合技術監理部門)のキーワード学習アプリ">
+
+  <!-- PWA / ホーム画面追加 -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="総監キーワード">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" href="./assets/icon-192.png">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- 上部バー(タイトル / 残り時間) -->
+  <header id="appbar">
+    <h1 id="title">総監キーワード</h1>
+    <div id="timer" role="timer" hidden></div>
+  </header>
+
+  <!-- 画面の中身は app.js が描画する -->
+  <main id="view" aria-live="polite">
+    <p class="loading">読み込み中…</p>
+  </main>
+
+  <!-- 画面下部の操作ボタン(片手操作用) -->
+  <div id="actionbar" hidden></div>
+
+  <!-- 画面下部のタブ -->
+  <nav id="tabs" hidden>
+    <button type="button" data-tab="home">出題</button>
+    <button type="button" data-tab="history">履歴</button>
+    <button type="button" data-tab="analysis">分析</button>
+    <button type="button" data-tab="ranking">苦手</button>
+  </nav>
+
+  <!-- 正解時の「○ 正解」表示 -->
+  <div id="correct" role="status" hidden><span>○ 正解</span></div>
+
+  <!-- 一時メッセージ -->
+  <div id="toast" role="alert" hidden></div>
+
+  <noscript><p class="loading">このアプリの利用には JavaScript を有効にしてください。</p></noscript>
+
+  <!-- ライブラリは同梱(オフライン利用のため CDN は使わない) -->
+  <script src="./assets/xlsx.mini.min.js" defer></script>
+  <script src="./assets/chart.umd.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
